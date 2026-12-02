@@ -1,0 +1,6 @@
+{
+  "name": "Krung Travel",
+  "description": "Welcome to Bangkok — luxury riverside teak villas, sky suites, and curated stays in Bangkok by Krung Travel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

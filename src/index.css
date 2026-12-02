@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1d1a1c;
+  --muted: #5c5156;
+  --light-muted: #8a7f83;
+  --orange: #f39419;
+  --star: #f7c325;
+  --heart: #ff4d5e;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: #f7d9c6;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: "Urbanist", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(
+    180deg,
+    #f7d9c6 0vh,
+    #f7d9c6 115vh,
+    #fbe7da 175vh,
+    #fdf0e7 100%
+  );
+  min-height: 100vh;
+}
+
+*,
+*::before,
+*::after {
+  cursor: none !important;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  *,
+  *::before,
+  *::after {
+    cursor: auto !important;
+  }
+  .krung-cursor {
+    display: none !important;
+  }
+}
+
+.font-serif-display {
+  font-family: "Gilda Display", Georgia, serif;
+}
+
+.font-urbanist {
+  font-family: "Urbanist", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Custom dot cursor */
+.krung-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform, width, height, margin;
+  transition:
+    width 0.25s var(--out),
+    height 0.25s var(--out),
+    margin 0.25s var(--out),
+    background-color 0.25s var(--out),
+    border-width 0.25s var(--out),
+    border-color 0.25s var(--out),
+    opacity 0.2s ease;
+}
+
+/* Navigation link wipe underline */
+.nav-wipe-link {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-wipe-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s var(--ease);
+}
+
+.nav-wipe-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Hero frosted-metal gradient headline */
+.hero-title-word {
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(255, 255, 255, 0.86) 36%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Drifting volumetric clouds */
+@keyframes cloudFrontDrift {
+  0% {
+    transform: translate3d(-2.5%, 0, 0);
+  }
+  100% {
+    transform: translate3d(2.5%, 0, 0);
+  }
+}
+
+@keyframes cloudBackDrift {
+  0% {
+    transform: scaleX(-1) translate3d(-3%, 0%, 0);
+  }
+  100% {
+    transform: scaleX(-1) translate3d(3%, -4%, 0);
+  }
+}
+
+.cloud-front {
+  animation: cloudFrontDrift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.cloud-back {
+  animation: cloudBackDrift 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Cloud alpha masks */
+.cloud-mask-bottom {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 38%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 38%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
+
+/* Because top cloud layer is flipped via scaleY(-1), gradient to bottom masks its visual bottom edge */
+.cloud-mask-top-flipped {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 38%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 38%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
+
+/* Popover entrance */
+@keyframes popoverDropIn {
+  0% {
+    opacity: 0;
+    margin-top: -8px;
+  }
+  100% {
+    opacity: 1;
+    margin-top: 0;
+  }
+}
+
+.popover-drop {
+  animation: popoverDropIn 0.26s var(--out) forwards;
+}
+
+/* Heart pop */
+@keyframes heartPopAnim {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.heart-pop {
+  animation: heartPopAnim 0.36s var(--out);
+}
